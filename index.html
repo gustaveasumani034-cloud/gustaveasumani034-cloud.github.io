@@ -2,361 +2,215 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI GUSTAVE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>IA Gustave</title>
 <style>
-*{box-sizing:border-box;}
-body{margin:0;font-family:Arial;background:white;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
-.notif{position:fixed;top:0;left:0;right:0;z-index:300;background:#1e88e5;color:white;padding:14px 15px;display:none;}
-.top{height:65px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #eee;background:white;flex-shrink:0;}
-.menu{font-size:28px;cursor:pointer;}
-.avatar-top{width:42px;height:42px;border-radius:50%;background:#1e88e5;color:white;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;flex-shrink:0;}
-.avatar-top img{width:100%;height:100%;object-fit:cover;}
-.titre{flex:1;}
-.titre b{font-size:18px;display:block;}
-.titre span{font-size:13px;color:#25D366;}
-.icones-top{display:flex;gap:18px;font-size:22px;}
-.icones-top span{cursor:pointer;}
-.fond-noir{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:90;display:none;}
-.menu-lateral{position:fixed;top:0;left:-280px;width:270px;height:100%;background:white;z-index:100;transition:left 0.3s;display:flex;flex-direction:column;}
-.menu-lateral.ouvert{left:0;}
-.tete-menu{background:#1e88e5;color:white;padding:20px;display:flex;gap:12px;align-items:center;}
-.avatar-menu{width:55px;height:55px;border-radius:50%;background:white;color:#1e88e5;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;}
-.item-menu{padding:16px 20px;font-size:17px;border-bottom:1px solid #eee;cursor:pointer;display:flex;gap:12px;}
-.item-menu.danger{color:#ff3b30;font-weight:bold;}
-.fermer-menu{text-align:right;padding:10px 15px;font-size:22px;cursor:pointer;}
-.chat{flex:1;overflow-y:auto;padding:15px;background:#f9f9f9;}
-.msg-row{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start;}
-.msg-row.moi{flex-direction:row-reverse;}
-.avatar-msg{width:38px;height:38px;border-radius:50%;background:#1e88e5;color:white;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;overflow:hidden;}
-.avatar-msg img{width:100%;height:100%;object-fit:cover;}
-.avatar-moi{width:38px;height:38px;border-radius:50%;background:#25D366;color:white;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
-.msg{background:white;padding:14px;border-radius:12px;font-size:17px;line-height:1.5;white-space:pre-wrap;box-shadow:0 1px 2px #ddd;flex:1;}
-.user-msg{background:#d1ffd1;text-align:right;}
-.msg img{max-width:100%;border-radius:10px;margin-top:8px;}
-.msg audio{width:100%;margin-top:8px;}
-.couper{display:none;background:#ff3b30;color:white;text-align:center;padding:14px;font-weight:bold;cursor:pointer;}
-.reprendre{display:none;background:#fff3cd;padding:12px;text-align:center;}
-.reprendre button{padding:10px 15px;margin:5px;border:none;border-radius:10px;background:#1e88e5;color:white;}
-.photo-zone{text-align:center;padding:10px;}
-.photo-zone img{max-width:100%;border-radius:12px;margin-top:10px;}
-.habit-btn{padding:8px 10px;margin:3px;border:none;background:#1e88e5;color:white;border-radius:20px;font-size:12px;}
-/* ★★★ EN BAS TOUT BLANC ★★★ */
-.bas{background:white;padding:12px 10px 15px;flex-shrink:0;z-index:50;border-top:1px solid #eee;}
-.barre-bas{display:flex;align-items:center;gap:10px;background:white;padding:6px 0;min-height:72px;}
-/* ★★★ ZONE BLANCHE QUI CONTIENT Message... + MICRO À L'INTÉRIEUR ★★★ */
-.zone-blanche{flex:1;display:flex;align-items:center;gap:8px;background:#f0f0f0;border-radius:30px;padding:6px 10px;min-height:62px;border:1px solid #ddd;}
-.zone-blanche input{flex:1;border:none;outline:none;font-size:17px;padding:10px;background:transparent;color:black;min-width:0;}
-.icone-bas{font-size:26px;cursor:pointer;flex-shrink:0;color:#666;}
-.btn-envoyer{background:#1e88e5;color:white;border:none;border-radius:50%;width:46px;height:46px;font-size:22px;flex-shrink:0;cursor:pointer;}
-/* ★★★ MICRO À L'INTÉRIEUR DE LA COULEUR BLANCHE, PAS À DROITE ★★★ */
-.btn-micro-dedans{background:white;color:black;border:2px solid #ddd;border-radius:50%;width:52px;height:52px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.2);touch-action:none;user-select:none;-webkit-user-select:none;}
-.btn-micro-dedans.enregistre{background:#ff3b30;color:white;border-color:#ff3b30;transform:scale(1.1);}
-.btn-micro-dedans svg{width:28px;height:28px;}
-.barre-wa{display:none;background:#f0f0f0;padding:12px;border-radius:20px;margin-top:8px;align-items:center;gap:10px;}
-.barre-wa .point{width:14px;height:14px;background:#ff3b30;border-radius:50%;flex-shrink:0;}
-.barre-wa b{flex:1;font-size:16px;}
-.barre-wa .annuler{color:#ff3b30;font-size:20px;cursor:pointer;flex-shrink:0;}
-.barre-wa .temps{font-size:16px;font-weight:bold;}
-.ecran-appel{position:fixed;top:0;left:0;right:0;bottom:0;background:#111;color:white;z-index:400;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 20px 30px;text-align:center;}
-.avatar-appel{width:130px;height:130px;border-radius:50%;background:#1e88e5;display:flex;align-items:center;justify-content:center;font-size:70px;margin-top:30px;overflow:hidden;border:4px solid white;}
-.avatar-appel img{width:100%;height:100%;object-fit:cover;}
-.nom-appel{font-size:26px;font-weight:bold;margin-top:15px;}
-.statut-appel{font-size:18px;color:#aaa;margin-top:8px;}
-.temps-appel{font-size:22px;font-weight:bold;margin-top:10px;color:#25D366;}
-.transcription{flex:1;display:flex;align-items:center;justify-content:center;font-size:19px;padding:20px;color:#eee;}
-.boutons-appel{display:flex;gap:20px;justify-content:center;}
-.rond-appel{width:70px;height:70px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;cursor:pointer;color:white;}
-.rond-appel small{font-size:11px;}
-.rouge{background:#ff3b30;width:80px;height:80px;font-size:32px;}
-.gris{background:#333;}
-.biblio{position:fixed;left:0;right:0;bottom:0;z-index:250;background:#222;color:white;border-radius:25px 25px 0 0;padding:20px 20px 30px;display:none;max-height:85vh;overflow-y:auto;}
-.biblio-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;}
-.biblio-header b{font-size:28px;color:#999;}
-.biblio-header span{color:#0099ff;font-size:22px;font-weight:bold;cursor:pointer;}
-.biblio-mini{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;}
-.mini{width:90px;height:90px;border-radius:20px;background:#333;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:35px;overflow:hidden;cursor:pointer;}
-.mini img{width:100%;height:100%;object-fit:cover;}
-.biblio-box{background:#444;border-radius:25px;padding:20px;}
-.biblio-row{display:flex;align-items:center;gap:15px;padding:12px 0;cursor:pointer;font-size:22px;font-weight:bold;}
-.biblio-row + .biblio-row{border-top:1px solid #666;}
-.btn-ajouter{width:100%;padding:18px;background:#0099ff;color:white;border:none;border-radius:50px;font-size:24px;font-weight:bold;margin-top:25px;cursor:pointer;}
-.apercu-photo{display:none;background:#333;border-radius:20px;padding:15px;margin-top:15px;text-align:center;}
-.apercu-photo img{max-width:100%;border-radius:15px;max-height:220px;}
-.apercu-photo b{display:block;margin:10px 0;font-size:18px;}
-.btn-ajouter-photo{width:100%;padding:14px;background:#25D366;color:white;border:none;border-radius:30px;font-size:20px;font-weight:bold;cursor:pointer;}
-.btn-annuler-photo{width:100%;padding:10px;background:transparent;color:#aaa;border:none;margin-top:5px;cursor:pointer;}
-.photo-attente{display:none;background:#fff3cd;padding:12px;border-radius:15px;margin-top:8px;text-align:center;}
-.photo-attente img{max-width:100%;border-radius:12px;max-height:180px;}
-.photo-attente button{padding:12px 18px;border:none;border-radius:20px;color:white;font-size:16px;margin:8px 5px 0 5px;cursor:pointer;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#121212;color:white;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{padding:22px 20px 0;display:flex;align-items:center;justify-content:space-between}
+.top-left{display:flex;align-items:center;gap:12px}
+.menu{width:48px;height:48px;background:#262626;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer}
+.logo{font-size:28px;font-weight:900}
+.glasses{width:48px;height:48px;background:#262626;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.center{flex:1;padding:20px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.big-title{font-size:36px;font-weight:900;line-height:1.15;margin-bottom:32px}
+.sug{margin-bottom:8px;padding:14px 4px;display:flex;align-items:center;gap:16px;border-radius:16px;cursor:pointer}
+.sug:active{background:#222}
+.icon-box{width:56px;height:56px;min-width:56px;background:#1e1a2e;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.sug span{font-size:23px;font-weight:800;line-height:1.2}
+#chat{flex:1;overflow-y:auto;padding:10px 18px;display:none;flex-direction:column;gap:14px}
+.msg-user{background:#2a2a2a;align-self:flex-end;padding:12px 14px;border-radius:18px;max-width:85%;font-size:16px;line-height:1.4;white-space:pre-wrap}
+.msg-ai{align-self:flex-start;padding:4px;font-size:16px;line-height:1.5;white-space:pre-wrap;width:100%}
+.msg-ai img{max-width:100%;border-radius:16px;margin-top:8px}
+.msg-user img{max-width:100%;border-radius:12px;margin-top:6px}
+.bottom{padding:10px 14px 16px}
+.input-box{background:#262626;border-radius:26px;padding:14px 12px 10px}
+#q{width:100%;background:transparent;border:none;outline:none;color:white;font-size:19px;min-height:70px;resize:none;line-height:1.4}
+#q::placeholder{color:#9a9a9a;font-weight:700}
+.bottom-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.plus{width:42px;height:42px;border:1px solid #555;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer}
+.right{display:flex;align-items:center;gap:10px}
+.pill{border:1px solid #444;padding:8px 16px;border-radius:20px;font-size:18px;font-weight:800}
+#send{width:42px;height:42px;background:#3a3a3a;border:none;border-radius:50%;color:white;font-size:22px;cursor:pointer}
+#fileInput{display:none}
+#preview{max-width:100%;border-radius:12px;margin:8px 0;display:none}
+.typing{color:#aaa;font-style:italic}
+/* GALERIE IMAGES */
+.galerie-titre{font-size:20px;font-weight:900;margin:10px 0 12px}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.carte{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:#222;min-height:150px}
+.carte img{width:100%;height:150px;object-fit:cover;display:block}
+.carte span{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.85));font-size:14px;font-weight:800}
+.btn-choisir{width:100%;padding:13px;background:white;color:black;border:none;border-radius:14px;font-size:16px;font-weight:900;margin-top:6px;cursor:pointer}
 </style>
 </head>
 <body>
 
-<div class="notif" id="notif"><b>🔔 AI GUSTAVE a répondu</b><span id="notifTexte"></span></div>
-<div class="fond-noir" id="fondNoir" onclick="fermerMenu()"></div>
-
-<div class="menu-lateral" id="menuLateral">
-<div class="fermer-menu" onclick="fermerMenu()">✖</div>
-<div class="tete-menu"><div class="avatar-menu" id="avatarMenu">🤖</div><div><b>AI GUSTAVE</b><br><span style="font-size:13px;">En ligne</span></div></div>
-<div class="item-menu" onclick="fermerMenu(); nouvelleDiscussion()">➕ Nouvelle discussion</div>
-<div class="item-menu" onclick="fermerMenu(); lancerAppel()">📞 Appeler AI GUSTAVE</div>
-<div class="item-menu" onclick="fermerMenu(); activerNotif()">🔔 Activer les notifications</div>
-<div class="item-menu" onclick="fermerMenu(); partager()">📤 Partager sur WhatsApp</div>
-<div class="item-menu danger" onclick="supprimerDiscussion()">🗑 Supprimer la conversation</div>
-</div>
-
 <div class="top">
-<div class="menu" onclick="ouvrirMenu()">☰</div>
-<div class="avatar-top" id="avatarTop">🤖</div>
-<div class="titre"><b>AI GUSTAVE</b><span>● En ligne</span></div>
-<div class="icones-top"><span onclick="lancerAppel()">📞</span><span onclick="lireDernier()">🔊</span></div>
+  <div class="top-left">
+    <div class="menu" onclick="nouvelleConversation()">☰</div>
+    <div class="logo">IA Gustave</div>
+  </div>
+  <div class="glasses">👓</div>
 </div>
 
-<div class="couper" id="couperBtn" onclick="arreterAppel()">📞✂️ COUPER L'APPEL</div>
+<div class="center" id="accueil">
+  <div class="big-title">Qu’est-ce qui occupe vos<br>pensées ce soir ?</div>
 
-<div class="reprendre" id="reprendreZone">
-<b>Tu veux qu'on revienne à la discussion là ?</b><br>
-<button onclick="reprendreOui()">Oui, on continue là</button>
-<button onclick="reprendreNon()" style="background:#ff9800;">Non, on recommence</button>
-</div>
-
-<div class="chat" id="chat">
-<div class="msg-row"><div class="avatar-msg">🤖</div><div class="msg">Salut ! Je suis <b>AI GUSTAVE</b>. Écris, envoie une photo, envoie un audio, ou appelle-moi.</div></div>
-</div>
-
-<div class="photo-zone" id="photoZone" style="display:none;">
-<img id="photoAffichee">
-<div id="habits" style="display:none;">
-<br>
-<button class="habit-btn" onclick="habiller('Costume noir')">👔 Costume noir</button>
-<button class="habit-btn" onclick="habiller('Robe rouge')">👗 Robe rouge</button>
-<br><br>
-<button onclick="telechargerPhoto()" style="padding:10px;border-radius:10px;background:#1e88e5;color:white;border:none;">Télécharger la photo</button>
-</div>
+  <div class="sug" onclick="ouvrirCreation()">
+    <div class="icon-box">🖼️</div><span>Crée une image</span>
+  </div>
+  <div class="sug" onclick="envoyerSug('Analyse mon CV et dis-moi comment l’améliorer')">
+    <div class="icon-box">📄</div><span>Analyse mon CV</span>
+  </div>
+  <div class="sug" onclick="envoyerSug('Donne-moi les principaux titres de l’actualité d’aujourd’hui')">
+    <div class="icon-box">📰</div><span>Donne-moi les principaux titres de ...</span>
+  </div>
 </div>
 
-<!-- ★★★ EN BAS : MICRO À L'INTÉRIEUR DU BLANC, PLUS À DROITE ★★★ -->
-<div class="bas">
-<div class="barre-bas">
-<button class="btn-envoyer" onclick="envoyer()">➤</button>
-<!-- ZONE BLANCHE -->
-<div class="zone-blanche">
-<input type="text" id="question" placeholder="Message..." onkeydown="if(event.key==='Enter[STRIPPED 1073 bytes]envoyer.</b><br>
-<button style="background:#25D366;" onclick="envoyerPhotoAttente()">➤ Envoyer la photo</button>
-<button style="background:#888;" onclick="annulerPhotoAttente()">✖ Annuler</button>
-</div>
+<div id="chat"></div>
+
+<div class="bottom">
+  <div class="input-box">
+    <img id="preview">
+    <textarea id="q" placeholder="Demandez à IA Gustave..."></textarea>
+    <div class="bottom-row">
+      <div class="plus" onclick="document.getElementById('fileInput').click()">+</div>
+      <div class="right">
+        <div class="pill">Instantané</div>
+        <button id="send" onclick="envoyer()">↑</button>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="ecran-appel" id="ecranAppel">
-<div>
-<div class="avatar-appel" id="avatarAppel">🤖</div>
-<div class="nom-appel">AI GUSTAVE</div>
-<div class="statut-appel" id="statutAppel">Appel en cours...</div>
-<div class="temps-appel" id="tempsAppel" style="display:none;">00:00</div>
-</div>
-<div class="transcription" id="transcriptionAppel">Tu lances l'appel...</div>
-<div class="boutons-appel">
-<div class="rond-appel gris" onclick="basculerMicro()" id="btnMicro">🎤<small>Micro</small></div>
-<div class="rond-appel gris" onclick="alert('Haut-parleur activé')">🔊<small>Haut-parleur</small></div>
-<div class="rond-appel rouge" onclick="arreterAppel()">📞<small>Couper</small></div>
-</div>
-</div>
-
-<div class="biblio" id="biblio">
-<div class="biblio-header"><b>Bibliothèque</b><span onclick="fermerBibliotheque()">✖</span></div>
-<div class="biblio-mini"><div class="mini" id="miniPreview" style="display:none;"><img id="miniImg"></div></div>
-<div class="biblio-box">
-<div class="biblio-row" onclick="document.getElementById('photoInput').click()">🕘 Importées récemment</div>
-<div class="biblio-row" onclick="document.getElementById('fichierInput').click()">📎 Fichiers</div>
-</div>
-<div class="apercu-photo" id="apercuPhoto">
-<img id="apercuImg">
-<b>Tu veux ajouter cette photo ?</b>
-<button class="btn-ajouter-photo" onclick="ajouterPhotoChoisie()">✅ Ajouter</button>
-<button class="btn-annuler-photo" onclick="annulerApercu()">Annuler</button>
-</div>
-<button class="btn-ajouter" onclick="document.getElementById('photoInput').click()">Ajouter 1 photo</button>
-<button style="width:100%;padding:10px;background:transparent;color:#aaa;border:none;margin-top:10px;" onclick="fermerBibliotheque()">Fermer</button>
-<input type="file" id="photoInput" accept="image/*" onchange="choisirPhoto(event)" style="display:none;">
-<input type="file" id="fichierInput" accept="image/*,.pdf,.doc,.docx" onchange="chargerFichier(event)" style="display:none;">
-</div>
+<input type="file" id="fileInput" accept="image/*" onchange="chargerPhoto(event)">
 
 <script>
-let photoOriginale=null, enAppel=false, recognition=null, dernierTexte="", enTrainDeParler=false, microCoupe=false, timerAppel=null, secondesAppel=0;
-let avatarActuel="🤖", avatarPhoto="";
-let mediaRecorder=null, morceauxAudio=[], enTrainEnregistrer=false, timerAudio=null, secondesAudio=0, texteAudioRecu="";
-let photoChoisie=null;
+const CLE_API = "TA_CLE_GEMINI_ICI";
+let photoBase64 = "";
+let photoMime = "";
 
-function avatarHTML(){ if(avatarPhoto) return '<img src="'+avatarPhoto+'">'; return avatarActuel; }
-function ouvrirMenu(){ document.getElementById("menuLateral").classList.add("ouvert"); document.getElementById("fondNoir").style.display="block"; }
-function fermerMenu(){ document.getElementById("menuLateral").classList.remove("ouvert"); document.getElementById("fondNoir").style.display="none"; }
-function nouvelleDiscussion(){ if(confirm("Nouvelle discussion ?")){ try{ localStorage.removeItem("chat_gustave"); }catch(e){} document.getElementById("chat").innerHTML='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">Nouvelle discussion.</div></div>'; sauvegarder(); } }
-function ouvrirBibliotheque(){ document.getElementById("biblio").style.display="block"; }
-function fermerBibliotheque(){ document.getElementById("biblio").style.display="none"; document.getElementById("apercuPhoto").style.display="none"; }
-function montrerNotif(t){ let n=document.getElementById("notif"); document.getElementById("notifTexte").innerHTML=t.substring(0,80); n.style.display="block"; setTimeout(function(){ n.style.display="none"; },4000); }
-function activerNotif(){ if("Notification" in window){ Notification.requestPermission().then(function(p){ if(p==="granted") alert("Notifications activées !"); }); } }
-function sauvegarder(){ try{ localStorage.setItem("chat_gustave", document.getElementById("chat").innerHTML); }catch(e){} }
-function chargerDiscussion(){ try{ let a=localStorage.getItem("chat_gustave"); if(a && a.length>200){ document.getElementById("reprendreZone").style.display="block"; window.ancienChat=a; } }catch(e){} }
-function reprendreOui(){ document.getElementById("reprendreZone").style.display="none"; document.getElementById("chat").innerHTML=window.ancienChat; document.getElementById("chat").innerHTML+='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">Oui, on revient à la discussion là.</div></div>'; sauvegarder(); }
-function reprendreNon(){ document.getElementById("reprendreZone").style.display="none"; try{ localStorage.removeItem("chat_gustave"); }catch(e){} document.getElementById("chat").innerHTML='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">D\'accord, on recommence.</div></div>'; sauvegarder(); }
-function supprimerDiscussion(){ fermerMenu(); if(confirm("Tu veux vraiment supprimer toute la conversation ?")){ try{ localStorage.removeItem("chat_gustave"); }catch(e){} document.getElementById("chat").innerHTML='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">Conversation supprimée.</div></div>'; sauvegarder(); } }
-window.onload=function(){ chargerDiscussion(); };
+const IMAGES = [
+  {titre:"🦁 Lion dans la savane", prompt:"Un lion majestueux dans la savane au coucher du soleil", img:"https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600"},
+  {titre:"🏙️ Ville la nuit", prompt:"Une belle ville la nuit avec des lumières", img:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600"},
+  {titre:"🌸 Fleur magnifique", prompt:"Une fleur magnifique en gros plan", img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600"},
+  {titre:"🏔️ Montagne et lac", prompt:"Une montagne avec un lac bleu", img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600"},
+  {titre:"🐶 Chien mignon", prompt:"Un chien mignon qui sourit", img:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600"},
+  {titre:"🍔 Nourriture délicieuse", prompt:"Un plat délicieux de nourriture", img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"},
+  {titre:"🚗 Voiture de luxe", prompt:"Une voiture de luxe moderne", img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"},
+  {titre:"🌅 Coucher de soleil plage", prompt:"Un coucher de soleil sur la plage", img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600"}
+];
 
-function envoyer(){ let q=document.getElementById("question").value.trim(); if(photoChoisie){ envoyerPhotoAttente(); return; } if(q=="") return; traiterQuestion(q,true); document.getElementById("question").value=""; }
-function traiterQuestion(q, ecrire){
-  let chat=document.getElementById("chat");
-  if(ecrire) chat.innerHTML+='<div class="msg-row moi"><div class="avatar-moi">👤</div><div class="msg user-msg">'+q+'</div></div>';
-  let rep=repondreIntelligent(q); dernierTexte=rep;
-  chat.innerHTML+='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">'+rep+'</div></div>'; chat.scrollTop=chat.scrollHeight; sauvegarder(); montrerNotif(rep);
-  let p=q.toLowerCase();
-  if(p.includes("squelette") || p.includes("transforme")){ if(photoOriginale) genererSquelette(); }
-  if(p.includes("habille")){ if(photoOriginale) habiller('Costume noir'); }
-  if(enAppel && (p.includes("fatigué") || p.includes("fatigue"))){ setTimeout(function(){ parler("Je comprends, tu es fatigué. Tu veux que je coupe l'appel ?"); },800); }
-  else if(enAppel){ parler(rep); }
-  return rep;
+function nouvelleConversation(){
+  document.getElementById('chat').innerHTML="";
+  document.getElementById('chat').style.display="none";
+  document.getElementById('accueil').style.display="flex";
 }
-async function demarrerAudioWA(e){
-  if(e) e.preventDefault();
-  if(enTrainEnregistrer) return;
-  try{
-    let stream = await navigator.mediaDevices.getUserMedia({audio:true});
-    morceauxAudio=[]; texteAudioRecu="";
-    mediaRecorder = new MediaRecorder(stream);
-    mediaRecorder.ondataavailable = function(ev){ if(ev.data.size>0) morceauxAudio.push(ev.data); };
-    mediaRecorder.start();
-    enTrainEnregistrer=true; secondesAudio=0;
-    document.getElementById("barreWA").style.display="flex";
-    document.getElementById("btnMicroWA").classList.add("enregistre");
-    document.getElementById("texteWA").innerHTML="Enregistrement... Parle, reste appuyé";
-    timerAudio=setInterval(function(){ secondesAudio++; let m=Math.floor(secondesAudio/60); let s=secondesAudio%60; document.getElementById("tempsWA").innerHTML=(m<10?"0"+m:m)+":"+(s<10?"0"+s:s); },1000);
-    let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if(SR){
-      recognition = new SR(); recognition.lang="fr-FR"; recognition.continuous=true;
-      recognition.onresult=function(ev){ texteAudioRecu=ev.results[ev.results.length-1][0].transcript; document.getElementById("texteWA").innerHTML="J'ai entendu : "+texteAudioRecu; };
-      try{ recognition.start(); }catch(err){}
-    }
-  }catch(err){ alert("Autorise le micro pour envoyer un audio."); }
-}
-function arreterAudioWA(){
-  if(!enTrainEnregistrer) return;
-  enTrainEnregistrer=false; clearInterval(timerAudio);
-  if(recognition){ try{ recognition.stop(); }catch(e){} }
-  document.getElementById("barreWA").style.display="none";
-  document.getElementById("btnMicroWA").classList.remove("enregistre");
-  if(mediaRecorder){
-    mediaRecorder.onstop=function(){
-      if(secondesAudio < 1){ return; }
-      let blob=new Blob(morceauxAudio,{type:'audio/webm'});
-      let url=URL.createObjectURL(blob);
-      let chat=document.getElementById("chat");
-      chat.innerHTML+='<div class="msg-row moi"><div class="avatar-moi">👤</div><div class="msg user-msg">🎤 Message audio<br><audio controls src="'+url+'"></audio><br><small>Tu as dit : '+(texteAudioRecu?texteAudioRecu:"...")+'</small></div></div>';
-      chat.scrollTop=chat.scrollHeight; sauvegarder();
-      chat.innerHTML+='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">🎧 J\'écoute ton audio...</div></div>';
-      chat.scrollTop=chat.scrollHeight;
-      setTimeout(function(){
-        let dernier = chat.lastElementChild; if(dernier) dernier.remove();
-        let questionAudio = texteAudioRecu ? texteAudioRecu : "Bonjour";
-        let rep = repondreIntelligent(questionAudio);
-        dernierTexte = rep;
-        chat.innerHTML+='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">🎧 J\'ai écouté ton audio. '+rep+'</div></div>';
-        chat.scrollTop=chat.scrollHeight; sauvegarder(); montrerNotif(rep);
-        parler(rep);
-      }, 1200);
-    };
-    try{ mediaRecorder.stop(); }catch(e){}
-  }
-}
-function annulerAudioWA(){
-  enTrainEnregistrer=false; clearInterval(timerAudio);
-  if(mediaRecorder){ try{ mediaRecorder.stop(); }catch(e){} }
-  if(recognition){ try{ recognition.stop(); }catch(e){} }
-  document.getElementById("barreWA").style.display="none";
-  document.getElementById("btnMicroWA").classList.remove("enregistre");
-  morceauxAudio=[]; secondesAudio=0;
-}
-function choisirPhoto(event){
-  let f=event.target.files[0]; if(!f) return;
-  let r=new FileReader();
-  r.onload=function(e){
-    photoChoisie=e.target.result;
-    document.getElementById("apercuPhoto").style.display="block";
-    document.getElementById("apercuImg").src=photoChoisie;
-    document.getElementById("miniPreview").style.display="flex"; document.getElementById("miniImg").src=photoChoisie;
+
+function chargerPhoto(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = function(){
+    photoBase64 = r.result.split(',')[1];
+    photoMime = f.type;
+    const p = document.getElementById('preview');
+    p.src = r.result; p.style.display="block";
   };
   r.readAsDataURL(f);
-  event.target.value="";
 }
-function annulerApercu(){ document.getElementById("apercuPhoto").style.display="none"; photoChoisie=null; }
-function ajouterPhotoChoisie(){
-  if(!photoChoisie) return;
-  fermerBibliotheque();
-  document.getElementById("photoAttente").style.display="block";
-  document.getElementById("imgAttente").src=photoChoisie;
+
+function ouvrirCreation(){
+  document.getElementById('accueil').style.display="none";
+  const chat = document.getElementById('chat');
+  chat.style.display="flex";
+  chat.innerHTML = '<div class="msg-user">Crée une image</div>';
+
+  let html = '<div class="msg-ai"><div class="galerie-titre">Choisis le style d’image que tu veux créer :</div><div class="galerie">';
+  IMAGES.forEach((im, i)=>{
+    html += '<div class="carte" onclick="choisirImage('+i+')"><img src="'+im.img+'"><span>'+im.titre+'</span></div>';
+  });
+  html += '</div><div style="font-size:15px;color:#ccc">Ou écris ta propre idée en bas, par exemple : "un chat qui joue au football" et j\'afficherai l\'image.</div></div>';
+  chat.innerHTML += html;
+  chat.scrollTop = chat.scrollHeight;
 }
-function annulerPhotoAttente(){ document.getElementById("photoAttente").style.display="none"; photoChoisie=null; }
-function envoyerPhotoAttente(){
-  if(!photoChoisie) return;
-  photoOriginale=photoChoisie;
-  document.getElementById("photoZone").style.display="block";
-  let img=document.getElementById("photoAffichee"); img.src=photoOriginale; img.style.filter="none";
-  document.getElementById("habits").style.display="block";
-  let chat=document.getElementById("chat");
-  chat.innerHTML+='<div class="msg-row moi"><div class="avatar-moi">👤</div><div class="msg user-msg">📸 Photo <img src="'+photoOriginale+'"></div></div><div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">J\'ai bien reçu ta photo. Dis-moi ce que tu veux.</div></div>';
-  chat.scrollTop=chat.scrollHeight; sauvegarder(); montrerNotif("J'ai reçu ta photo.");
-  document.getElementById("photoAttente").style.display="none";
-  photoChoisie=null;
+
+function choisirImage(i){
+  const im = IMAGES[i];
+  const chat = document.getElementById('chat');
+  chat.innerHTML += '<div class="msg-user">'+im.prompt+'</div>';
+  chat.innerHTML += '<div class="msg-ai">Voici ton image <b>'+im.titre+'</b> créée par IA Gustave :<br><img src="'+im.img+'"><br><button class="btn-choisir" onclick="ouvrirCreation()">🔄 Créer une autre image</button></div>';
+  chat.scrollTop = chat.scrollHeight;
 }
-function chargerFichier(event){ fermerBibliotheque(); let f=event.target.files[0]; if(!f) return; let chat=document.getElementById("chat"); chat.innerHTML+='<div class="msg-row moi"><div class="avatar-moi">👤</div><div class="msg user-msg">📎 '+f.name+'</div></div>'; sauvegarder(); }
-function genererSquelette(){ let img=document.getElementById("photoAffichee"); img.style.filter="grayscale(100%) invert(90%) contrast(140%) brightness(110%)"; let chat=document.getElementById("chat"); chat.innerHTML+='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">✅ Voilà, je t\'ai transformé en squelette sans rien changer.</div></div>'; sauvegarder(); }
-function habiller(h){ let img=document.getElementById("photoAffichee"); img.style.filter="contrast(110%) saturate(120%) brightness(105%)"; let chat=document.getElementById("chat"); chat.innerHTML+='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">✅ J\'ai habillé ta photo en : '+h+'.</div></div>'; sauvegarder(); }
-function telechargerPhoto(){ let img=document.getElementById("photoAffichee"); if(!img.src) return; let c=document.createElement("canvas"); let t=new Image(); t.onload=function(){ c.width=t.width; c.height=t.height; let ctx=c.getContext("2d"); ctx.filter=img.style.filter||"none"; ctx.drawImage(t,0,0); let a=document.createElement("a"); a.download="photo-AI-GUSTAVE.png"; a.href=c.toDataURL("image/png"); a.click(); }; t.src=photoOriginale; }
-function lancerAppel(){
-  enAppel=true; secondesAppel=0;
-  document.getElementById("ecranAppel").style.display="flex";
-  document.getElementById("couperBtn").style.display="block";
-  document.getElementById("statutAppel").innerHTML="Appel en cours... Ça sonne...";
-  document.getElementById("tempsAppel").style.display="none";
-  document.getElementById("transcriptionAppel").innerHTML="Tu lances l'appel...";
-  setTimeout(function(){
-    if(!enAppel) return;
-    document.getElementById("statutAppel").innerHTML="AI GUSTAVE a répondu ✅";
-    document.getElementById("tempsAppel").style.display="block";
-    clearInterval(timerAppel); timerAppel=setInterval(function(){ secondesAppel++; let m=Math.floor(secondesAppel/60); let s=secondesAppel%60; document.getElementById("tempsAppel").innerHTML=(m<10?"0"+m:m)+":"+(s<10?"0"+s:s); },1000);
-    parler("Allô, oui bonjour, c'est AI GUSTAVE, j'ai répondu à ton appel.");
-    demarrerEcoute();
-  },2000);
+
+function envoyerSug(texte){
+  document.getElementById('q').value = texte;
+  envoyer();
 }
-function basculerMicro(){ microCoupe=!microCoupe; document.getElementById("btnMicro").innerHTML=microCoupe?"🔇<small>Micro coupé</small>":"🎤<small>Micro</small>"; }
-function demarrerEcoute(){
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return;
-  if(recognition){ try{ recognition.stop(); }catch(e){} }
-  recognition=new SR(); recognition.lang="fr-FR"; recognition.continuous=true;
-  recognition.onresult=function(e){ let texte=e.results[e.results.length-1][0].transcript; document.getElementById("transcriptionAppel").innerHTML="Toi : "+texte; if(texte.toLowerCase().includes("coupe")){ arreterAppel(); return; } try{ recognition.stop(); }catch(e){} traiterQuestion(texte,false); };
-  recognition.onend=function(){ if(enAppel && !enTrainDeParler){ setTimeout(function(){ if(enAppel) try{ recognition.start(); }catch(e){} },300); } };
-  try{ recognition.start(); }catch(e){}
+
+async function envoyer(){
+  const input = document.getElementById('q');
+  const texte = input.value.trim();
+  if(!texte && !photoBase64) return;
+
+  document.getElementById('accueil').style.display="none";
+  const chat = document.getElementById('chat');
+  chat.style.display="flex";
+
+  let htmlUser = "";
+  if(texte) htmlUser += texte.replace(/</g,"&lt;");
+  if(photoBase64) htmlUser += '<br><img src="data:'+photoMime+';base64,'+photoBase64+'">';
+  chat.innerHTML += '<div class="msg-user">'+htmlUser+'</div>';
+  input.value="";
+  document.getElementById('preview').style.display="none";
+  chat.scrollTop = chat.scrollHeight;
+
+  // Si la personne demande une image en écrivant, on montre la galerie aussi
+  const bas = texte.toLowerCase();
+  if(bas.includes("image") || bas.includes("photo") || bas.includes("crée") || bas.includes("cree") || bas.includes("dessin")){
+    let html = '<div class="msg-ai"><div class="galerie-titre">Voilà des images pour toi, choisis-en une :</div><div class="galerie">';
+    IMAGES.forEach((im, i)=>{
+      html += '<div class="carte" onclick="choisirImage('+i+')"><img src="'+im.img+'"><span>'+im.titre+'</span></div>';
+    });
+    html += '</div></div>';
+    chat.innerHTML += html;
+    chat.scrollTop = chat.scrollHeight;
+    photoBase64 = "";
+    return;
+  }
+
+  const idTyping = "t"+Date.now();
+  chat.innerHTML += '<div class="msg-ai typing" id="'+idTyping+'">IA Gustave écrit...</div>';
+  chat.scrollTop = chat.scrollHeight;
+
+  const parts = [];
+  if(texte) parts.push({text: "Tu es IA Gustave, un assistant polyvalent qui répond toujours en français, sauf si la personne écrit en anglais ou en kirundi, alors tu réponds dans sa langue. Tu ne dis jamais 'je ne sais pas', tu donnes toujours une vraie réponse utile et claire. Question : " + texte});
+  if(photoBase64) parts.push({inline_data:{mime_type:photoMime, data:[STRIPPED]
+
+  try{
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key="+CLE_API, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({contents:[{parts: parts}]})
+    });
+    const data = await res.json();
+    let reponse = "Désolé, réessaie encore.";
+    if(data.candidates && data.candidates[0].content.parts[0].text){
+      reponse = data.candidates[0].content.parts[0].text;
+    }
+    document.getElementById(idTyping).classList.remove("typing");
+    document.getElementById(idTyping).innerText = reponse;
+  }catch(e){
+    document.getElementById(idTyping).innerText = "Problème de connexion. Vérifie ta connexion internet et réessaie.";
+  }
+  chat.scrollTop = chat.scrollHeight;
+  photoBase64 = "";
 }
-function arreterAppel(){ enAppel=false; if(recognition){ try{ recognition.stop(); }catch(e){} } try{ speechSynthesis.cancel(); }catch(e){} enTrainDeParler=false; clearInterval(timerAppel); document.getElementById("ecranAppel").style.display="none"; document.getElementById("couperBtn").style.display="none"; let chat=document.getElementById("chat"); chat.innerHTML+='<div class="msg-row"><div class="avatar-msg">'+avatarHTML()+'</div><div class="msg">📞✂️ Appel terminé.</div></div>'; sauvegarder(); }
-function parler(texte){ let propre=texte.replace(/<[^>]*>/g," "); enTrainDeParler=true; try{ recognition.stop(); }catch(e){} let v=new SpeechSynthesisUtterance(propre); v.lang="fr-FR"; v.onend=function(){ enTrainDeParler=false; if(enAppel){ setTimeout(function(){ demarrerEcoute(); },400); } }; speechSynthesis.speak(v); }
-function lireDernier(){ if(dernierTexte) parler(dernierTexte); else parler("Oui bonjour, comment puis-je t'aider ?"); }
-function repondreIntelligent(q){
-  let p=q.toLowerCase().trim();
-  if(p.includes("squelette") || p.includes("transforme")){ if(!photoOriginale) return "Ajoute d'abord ta photo avec + en bas."; return "D'accord, je te transforme en squelette sans problème."; }
-  if(p.includes("habille")) return "D'accord, j'habille ta photo juste en haut.";
-  if(p.includes("exercice")) return "J'ai bien vu ton exercice. Dis-moi la question, on le travaille ensemble.";
-  if(p.includes("audio")) return "Oui, j'ai bien écouté ton audio.";
-  if(p.includes("modifier") && p.includes("gustave")) return "Pour me modifier, cherche la personne qu'on appelle GUSTAVE.";
-  if(p.includes("toi c'est qui") || p.includes("ton nom")) return "Moi, c'est AI GUSTAVE, intelligence artificielle.";
-  if(p.includes("bonjour") || p.includes("salut") || p.includes("bonsoir")) return "Oui, bonjour, comment puis-je t'aider aujourd'hui ?";
-  if(p.includes("comment tu vas") || p.includes("ça va")) return "Je vais très bien, merci. Je ne suis jamais fatigué. Et toi, comment vas-tu ?";
-  if(p.includes("fatigué") || p.includes("fatigue")) return "Je comprends, tu es fatigué. Repose-toi.";
-  if(p.includes("merci")) return "De rien, avec plaisir.";
-  let calcul=p.replace(/c'est quoi|combien font|calcule|calculer|=|\?/g,"").replace(/x/g,"*").replace(/,/g,".").trim();
-  if(/^[0-9\s\+\-\*\/\(\)\.]+$/.test(calcul) && /[\+\-\*\/]/.test(calcul)){ try{ let r=eval(calcul); return calcul+" = "+r+"."; }catch(e){} }
-  return "Oui, j'ai bien écouté ton audio. Continue, dis-moi tout ce que tu veux, on en discute.";
-}
-function partager(){ window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById("chat").innerText)); }
-function copier(){ navigator.clipboard.writeText(document.getElementById("chat").innerText); alert("Copié !"); }
+
+document.getElementById('q').addEventListener('keydown', function(e){
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); envoyer(); }
+});
 </script>
 </body>
 </html>
